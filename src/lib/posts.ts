@@ -8,7 +8,8 @@ export const SITE = {
   description:
     'Software engineer and author writing about distributed systems, architecture, programming languages, and the human side of engineering.',
   links: {
-    website: 'https://msweelam.dev/',
+    products: 'https://msweelam.dev/',
+    website: 'https://portfolio.msweelam.dev/',
     linkedin: 'https://www.linkedin.com/in/mohamedsweelam/',
     github: 'https://github.com/sweelam',
   },

@@ -30,6 +30,8 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home', active: path === '/' },
   { href: '/blog', label: 'Articles', active: path.startsWith('/blog') },
+  { href: SITE.links.website, label: 'Portfolio', active: false, out: true },
+  { href: SITE.links.products, label: 'Products', active: false, out: true },
 ];
 const year = new Date().getFullYear();
 ---
@@ -80,7 +82,7 @@ const year = new Date().getFullYear();
 
         <nav class="site-nav" aria-label="Main">
           {nav.map((item) => (
-            <a href={item.href} class:list={['nav-link', { active: item.active }]} aria-current={item.active ? 'page' : undefined}>
+            <a href={item.href} class:list={['nav-link', { active: item.active, 'nav-link--out': item.out }]} aria-current={item.active ? 'page' : undefined}>
               {item.label}
             </a>
           ))}
@@ -133,7 +135,8 @@ const year = new Date().getFullYear();
           <div class="footer-col">
             <p class="footer-heading">Connect</p>
             <ul>
-              <li><a href={SITE.links.website} target="_blank" rel="noopener noreferrer">msweelam.dev</a></li>
+              <li><a href={SITE.links.products}>Products</a></li>
+              <li><a href={SITE.links.website}>Portfolio</a></li>
               <li><a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -143,7 +146,7 @@ const year = new Date().getFullYear();
         <div class="footer-bottom">
           <p>© {year} {siteTitle}. All rights reserved.</p>
           <div class="footer-social">
-            <a href={SITE.links.website} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Personal website"><Icon name="globe" size={17} /></a>
+            <a href={SITE.links.website} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Portfolio"><Icon name="globe" size={17} /></a>
             <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn"><Icon name="linkedin" size={16} /></a>
             <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub"><Icon name="github" size={16} /></a>
             <a href="/rss.xml" class="icon-btn" aria-label="RSS feed"><Icon name="rss" size={17} /></a>
